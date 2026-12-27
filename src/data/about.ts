@@ -56,7 +56,7 @@ export const awards = [
     year: '2022',
     name: 'Exemplary Achievement Award',
     org: 'US Department of Transportation – Office of Inspector General',
-    description: 'In recognition of leadership and technical skill in developing a machine learning approach for OIG's audit of anti-competitive practices in State highway procurement.',
+    description: 'In recognition of leadership and technical skill in developing a machine learning approach for OIG’s audit of anti-competitive practices in State highway procurement.',
   },
 ];
 
