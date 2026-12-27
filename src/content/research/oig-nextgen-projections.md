@@ -6,7 +6,7 @@ date: 2025-07-23
 summary: How sensitive FAA's NextGen benefit and cost projections are to factors outside the program's control.
 coauthors: the DOT OIG aviation audit team
 venue: DOT OIG Report No. AV2025036
-tags: [sensitivity analysis, aviation, forecasting]
+tags: [sensitivity analysis, aviation]
 links:
   - label: Report →
     url: https://www.oig.dot.gov/library-item/46878
