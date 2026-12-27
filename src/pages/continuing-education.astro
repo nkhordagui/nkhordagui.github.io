@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { continuingEducation } from '../data/about';
+---
+<Base title="Continuing education" current="continuing" description="Courses and training completed by Nagwa Khordagui.">
+  <div class="page-head"><h1 class="page-title">Continuing education</h1></div>
+  <p class="intro">Courses I've taken to keep sharpening the toolkit, newest first.</p>
+  <div class="panel">
+    <ul class="ce-list">
+      {continuingEducation.map((c) => (
+        <li>
+          <span class="year">{c.year}</span>
+          <span><strong>{c.course}</strong><br /><span class="org">{c.provider}</span></span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>

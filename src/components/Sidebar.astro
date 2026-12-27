@@ -1,0 +1,54 @@
+---
+import { profile } from '../data/profile';
+const l = profile.links;
+const buttons = [
+  { label: 'CV', url: l.cv, primary: true },
+  { label: 'Email', url: l.email },
+  { label: 'GitHub', url: l.github },
+  { label: 'LinkedIn', url: l.linkedin },
+  { label: 'Substack', url: l.substack },
+].filter((b) => b.url);
+---
+<aside class="sidebar">
+  <p class="eyebrow">{profile.eyebrow}</p>
+  <p class="name"><a href="/">{profile.name}</a></p>
+  {profile.tagline && <p class="tagline">{profile.tagline}</p>}
+
+  <dl class="facts">
+    {profile.facts.map((f) => (
+      <div class="fact">
+        <dt>{f.label}</dt>
+        <dd style={f.italic ? 'font-style: italic' : undefined}>{f.value}</dd>
+      </div>
+    ))}
+  </dl>
+
+  <hr class="rule" />
+  <p class="label">Toolkit</p>
+  <ul class="chips">
+    {profile.toolkit.map((t) => <li class="chip">{t}</li>)}
+  </ul>
+  <p class="tools">{profile.tools}</p>
+
+  <hr class="rule" />
+  <ul class="awards">
+    {profile.awards.map((a) => (
+      <li class="award">
+        <span class="year">{a.year}</span>
+        <a class="award-link" href={`/awards/#award-${a.year}`}><strong>{a.name}</strong><br /><span class="org">{a.org}</span></a>
+      </li>
+    ))}
+  </ul>
+  <a class="more-link" href="/awards/">All awards →</a>
+
+  {buttons.length > 0 && (
+    <>
+      <hr class="rule" />
+      <div class="buttons">
+        {buttons.map((b) => (
+          <a class={b.primary ? 'btn primary' : 'btn'} href={b.url} rel={b.url.startsWith('http') ? 'me noopener' : undefined}>{b.label}</a>
+        ))}
+      </div>
+    </>
+  )}
+</aside>

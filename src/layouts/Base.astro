@@ -1,0 +1,56 @@
+---
+import '../styles/global.css';
+import Sidebar from '../components/Sidebar.astro';
+import { profile } from '../data/profile';
+
+interface Props {
+  title?: string;
+  description?: string;
+  current?: 'featured' | 'research' | 'projects' | 'writing' | 'about' | 'awards' | 'continuing';
+}
+const { title, description, current } = Astro.props;
+const fullTitle = title ? `${title} · ${profile.name}` : `${profile.name} · Applied economist`;
+const desc = description ?? `${profile.name} — applied economist and data scientist. ${profile.tagline}.`;
+const nav = [
+  { id: 'featured', label: 'Featured', href: '/' },
+  { id: 'research', label: 'Research', href: '/research/' },
+  { id: 'projects', label: 'Projects', href: '/projects/' },
+  { id: 'writing', label: 'Writing', href: '/writing/' },
+  { id: 'about', label: 'About', href: '/about/' },
+  { id: 'awards', label: 'Awards', href: '/awards/' },
+  { id: 'continuing', label: 'Continuing education', href: '/continuing-education/' },
+];
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="shell">
+      <Sidebar />
+      <main class="main">
+        <nav class="topnav" aria-label="Site">
+          {nav.map((n) => (
+            <a href={n.href} aria-current={current === n.id ? 'page' : undefined}>{n.label}</a>
+          ))}
+        </nav>
+        <slot />
+        <p class="footer-note">{profile.disclaimer}</p>
+      </main>
+    </div>
+  </body>
+</html>

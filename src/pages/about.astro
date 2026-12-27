@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import { bio, experience, education } from '../data/about';
+---
+<Base title="About" current="about" description="Background, experience and education of Nagwa Khordagui, applied economist.">
+  <div class="page-head"><h1 class="page-title">About</h1></div>
+  <section class="panel prose-lite">
+    {bio.map((p) => <p>{p}</p>)}
+  </section>
+
+  <h2 class="section-title">Experience</h2>
+  <div class="stack">
+    {experience.map((x) => (
+      <article class="panel">
+        <div class="row-head">
+          <h3 class="item-title">{x.org}</h3>
+          <span class="dates">{x.dates}</span>
+        </div>
+        <p class="roles">{x.roles}</p>
+        {x.bullets.length > 0 && <ul class="bullets">{x.bullets.map((b) => <li>{b}</li>)}</ul>}
+      </article>
+    ))}
+  </div>
+
+  <h2 class="section-title">Education</h2>
+  <div class="panel">
+    <ul class="plain-list">
+      {education.map((e) => (
+        <li>
+          <strong>{e.degree}</strong> · {e.school}
+          {e.note && <span class="note">{e.note}</span>}
+        </li>
+      ))}
+    </ul>
+  </div>
+  <p class="intro" style="margin-top: 24px">See also: <a href="/awards/">Awards</a> · <a href="/continuing-education/">Continuing education</a></p>
+</Base>

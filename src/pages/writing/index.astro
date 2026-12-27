@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import Card from '../../components/Card.astro';
+import { allItems } from '../../lib/items';
+import { profile } from '../../data/profile';
+
+const { writing } = await allItems();
+---
+<Base title="Writing" current="writing">
+  <div class="page-head"><h1 class="page-title">Writing</h1></div>
+  <p class="intro">The stories behind the work: the question, the data, what surprised me and what I learned.</p>
+  {writing.length > 0 ? (
+    <div class="grid">{writing.map((item) => <Card item={item} />)}</div>
+  ) : (
+    <div class="empty">
+      The first posts are coming soon.{profile.links.substack && <> Subscribe on <a href={profile.links.substack}>Substack</a> to get them by email.</>}
+    </div>
+  )}
+</Base>

@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import Card from '../../components/Card.astro';
+import { allItems } from '../../lib/items';
+
+const { research } = await allItems();
+const groups = [
+  { title: 'Papers', items: research.filter((i) => (i.entry.data as any).kind === 'paper') },
+  { title: 'Policy reports', items: research.filter((i) => (i.entry.data as any).kind === 'report') },
+  { title: 'Work in progress', items: research.filter((i) => (i.entry.data as any).kind === 'wip') },
+].filter((g) => g.items.length);
+---
+<Base title="Research" current="research">
+  <div class="page-head"><h1 class="page-title">Research</h1></div>
+  {groups.map((g, i) => (
+    <section>
+      <h2 class="section-title" style={i === 0 ? 'margin-top: 0' : undefined}>{g.title}</h2>
+      <div class="grid">
+        {g.items.map((item) => <Card item={item} showAbstract />)}
+      </div>
+    </section>
+  ))}
+</Base>

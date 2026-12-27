@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import { awards } from '../data/about';
+---
+<Base title="Awards" current="awards" description="Awards and recognition received by Nagwa Khordagui.">
+  <div class="page-head"><h1 class="page-title">Awards</h1></div>
+  <div class="stack">
+    {awards.map((a) => (
+      <article class="panel award-card" id={`award-${a.year}`}>
+        <span class="year-big">{a.year}</span>
+        <div>
+          <h2 class="item-title">{a.name}</h2>
+          <p class="roles">{a.org}</p>
+          {a.description && <p class="desc">{a.description}</p>}
+          {a.link && <p class="links"><a href={a.link.url} rel="noopener">{a.link.label}</a></p>}
+        </div>
+      </article>
+    ))}
+  </div>
+</Base>

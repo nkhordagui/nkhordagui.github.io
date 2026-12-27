@@ -1,0 +1,62 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import { allItems } from '../lib/items';
+
+const { lead, featured, projects, writing } = await allItems();
+const leadRender = lead ? await render(lead) : null;
+const LeadAbstract = leadRender?.Content;
+
+// Only show filter tabs for kinds of work that exist.
+const tabs = [
+  { id: 'all', label: 'All' },
+  { id: 'research', label: 'Research' },
+  ...(projects.some((p) => p.entry.data.featured) ? [{ id: 'project', label: 'Projects' }] : []),
+  ...(writing.some((w) => w.entry.data.featured) ? [{ id: 'writing', label: 'Writing' }] : []),
+];
+const external = (u: string) => u.startsWith('http');
+---
+<Base current="featured">
+  <div class="page-head">
+    <h1 class="page-title">Featured</h1>
+    {tabs.length > 2 && (
+      <div class="tabs" role="group" aria-label="Filter featured work">
+        {tabs.map((t, i) => (
+          <button class="tab" type="button" data-filter={t.id} aria-pressed={i === 0 ? 'true' : 'false'}>{t.label}</button>
+        ))}
+      </div>
+    )}
+  </div>
+
+  {lead && (
+    <article class="lead card-lead" data-type="research">
+      <span class="kind">Research · {lead.data.status}</span>
+      <h3>{lead.data.title}</h3>
+      <p class="oneliner">{lead.data.summary}</p>
+      {LeadAbstract && <div class="abstract"><LeadAbstract /></div>}
+      {lead.data.tags.length > 0 && (
+        <ul class="tags" style="margin-top: 16px">{lead.data.tags.map((t) => <li class="tag">{t}</li>)}</ul>
+      )}
+      <div class="links">
+        {lead.data.links.map((l) => <a href={l.url} rel={external(l.url) ? 'noopener' : undefined}>{l.label}</a>)}
+      </div>
+    </article>
+  )}
+
+  <div class="grid">
+    {featured.map((item) => <Card item={item} />)}
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('.tab[data-filter]');
+    const cards = document.querySelectorAll<HTMLElement>('.card[data-type], .card-lead[data-type]');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const f = btn.dataset.filter;
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        cards.forEach((c) => { c.hidden = f !== 'all' && c.dataset.type !== f; });
+      });
+    });
+  </script>
+</Base>

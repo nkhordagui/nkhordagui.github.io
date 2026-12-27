@@ -1,0 +1,35 @@
+---
+import { render } from 'astro:content';
+import type { Item } from '../lib/items';
+
+interface Props { item: Item; showAbstract?: boolean; }
+const { item, showAbstract = false } = Astro.props;
+const external = (u: string) => u.startsWith('http');
+let Content: any = null;
+if (showAbstract && item.hasAbstract) {
+  ({ Content } = await render(item.entry));
+}
+const meta = item.type === 'research'
+  ? [ (item.entry.data as any).coauthors && `With ${(item.entry.data as any).coauthors}`, (item.entry.data as any).venue ].filter(Boolean).join(' · ')
+  : '';
+---
+<article class="card" data-type={item.type}>
+  <span class={item.green ? 'kind green' : 'kind'}>{item.kind}</span>
+  <h3>{item.href ? <a href={item.href} rel={external(item.href) ? 'noopener' : undefined}>{item.title}</a> : item.title}</h3>
+  <p class="grow">{item.summary}</p>
+  {meta && <p class="meta">{meta}</p>}
+  {Content && (
+    <details class="abstract-toggle">
+      <summary>Abstract</summary>
+      <div class="abstract"><Content /></div>
+    </details>
+  )}
+  {item.tags.length > 0 && (
+    <ul class="tags">{item.tags.map((t) => <li class="tag">{t}</li>)}</ul>
+  )}
+  {item.links.length > 0 && (
+    <div class="links">
+      {item.links.map((l) => <a href={l.url} rel={external(l.url) ? 'noopener' : undefined}>{l.label}</a>)}
+    </div>
+  )}
+</article>

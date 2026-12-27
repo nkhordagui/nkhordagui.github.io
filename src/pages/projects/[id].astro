@@ -1,0 +1,24 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('projects', (e) => !e.data.draft && Boolean(e.body?.trim()));
+  return entries.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+---
+<Base title={d.title} description={d.summary} current="projects">
+  <article class="prose">
+    <span class="kind green">Project · {d.date.getFullYear()}</span>
+    <h1>{d.title}</h1>
+    <p class="meta">{d.summary}</p>
+    <div class="links" style="margin-bottom: 24px">
+      <a href={d.repo} rel="noopener">GitHub repo →</a>
+      {d.demo && <a href={d.demo} rel="noopener">Live demo →</a>}
+    </div>
+    <Content />
+  </article>
+</Base>
