@@ -1,11 +1,10 @@
 ---
 # Copy this file into src/content/research/ and rename it
-title: Adaptation or Shared Exposure? Vertical Integration and Operational Resilience in Regional
-Airline Networks
+title: Adaptation or Shared Exposure? Vertical Integration and Operational Resilience in Regional Airline Networks
 kind: wip            # paper, report, or wip (work in progress)
 status: In progress 2027
 date: 2027-01-01       # used for ordering, newest first
-summary: Owned vs. independent regional airlines; event study of parent airlines’ IT outages tests whether integration cushions weather shocks or transmits the parent’s failures
+summary: Owned vs. independent regional airlines: event study of parent airlines’ IT outages tests whether integration cushions weather shocks or transmits the parent’s failures
 
 
 tags: [empirical IO, vertical integration, event study, aviation]
