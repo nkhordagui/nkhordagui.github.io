@@ -6,7 +6,7 @@ date: 2025-02-12
 summary: A data-driven approach to flagging potentially anticompetitive bidding in federal-aid highway procurement.
 coauthors: Betty Krier, Joao Macieira, Jerrod Sharpe and Brad Shrago
 venue: DOT OIG Report No. EC2025019
-tags: [unsupervised ML, empirical IO, procurement]
+tags: [unsupervised ML, empirical IO, procurement, causal ML, fraud detection]
 links:
   - label: Report →
     url: https://www.oig.dot.gov/library-item/46639
