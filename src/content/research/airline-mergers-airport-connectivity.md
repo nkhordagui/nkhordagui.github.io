@@ -4,7 +4,7 @@ kind: paper
 status: Working paper 2026
 date: 2026-01-01
 summary: How five major U.S. airline mergers changed how well connected the airports they served are.
-tags: [synthetic DiD, network centrality, aviation]
+tags: [synthetic DiD, network centrality, aviation, empirical IO]
 links:
   - label: Paper (PDF) →
     url: https://drive.google.com/file/d/15qq29MlD3FhVAY89vXGtdXOaiwlnV8RL/view?usp=drive_link
