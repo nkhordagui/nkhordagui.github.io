@@ -4,6 +4,6 @@ kind: wip
 status: 2027
 date: 2027-01-01
 summary: Tests whether integration cushions weather shocks or transmits the parent’s failures
-tags: [network analysis, aviation]
+tags: [empirical IO, vertical integration, airline performance, aviation]
 ---
 
