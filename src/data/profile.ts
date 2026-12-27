@@ -3,7 +3,8 @@
 
 export const profile = {
   name: 'Nagwa Khordagui',
-  eyebrow: 'Applied economist · Data scientist',
+  eyebrow: 'Applied economist',
+            'Data scientist',
   tagline: 'Building models that separate signal from coincidence',
 
   facts: [
