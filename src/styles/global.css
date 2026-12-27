@@ -147,3 +147,5 @@ details.abstract-toggle .abstract { margin-top: 8px; font-size: 15px; line-heigh
 .award-link:hover strong { color: var(--rust); text-decoration: underline; }
 .award-card { scroll-margin-top: 24px; }
 .award-card:target { outline: 2px solid var(--rust); outline-offset: 2px; }
+
+.sidebar-disclaimer { margin: 12px 0 0; font-size: 12px; line-height: 1.5; color: var(--muted); }
