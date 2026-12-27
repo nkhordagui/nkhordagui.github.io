@@ -1,8 +1,8 @@
 ---
-title: How Do Airline Mergers Impact the Network Structure of Merging Airlines and Their Competition?
+title: Evolution of Airline Connectivity in the US Over 30 Years 
 kind: wip
-status: 2026
-date: 2026-03-01
-summary: How mergers reshape the route networks of the merging airlines and their rivals.
-tags: [network analysis, aviation, empirical IO]
+status: 2027
+date: 2027-01-01
+summary: Documents the evolution of airline network connectivity over time for legacy, lcc, ulcc and regional carriers, and highlights notable events.
+tags: [network analysis, aviation]
 ---
