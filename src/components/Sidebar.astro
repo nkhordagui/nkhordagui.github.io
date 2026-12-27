@@ -10,7 +10,7 @@ const buttons = [
 ].filter((b) => b.url);
 ---
 <aside class="sidebar">
-  <p class="eyebrow">{profile.eyebrow}</p>
+  <p class="eyebrow">{[profile.eyebrow].flat().map((line, i) => <>{i > 0 && <br />}{line}</>)}</p>
   <p class="name"><a href="/">{profile.name}</a></p>
   {profile.tagline && <p class="tagline">{profile.tagline}</p>}
   <p class="sidebar-disclaimer">{profile.disclaimer}</p>
